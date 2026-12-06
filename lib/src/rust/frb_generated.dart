@@ -3423,13 +3423,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return ExposedSimulatedDeviceArchetype(
       identifier: dco_decode_String(arr[0]),
       displayName: dco_decode_String(arr[1]),
       outputFeatures: dco_decode_list_exposed_simulated_device_feature_summary(
         arr[2],
+      ),
+      inputFeatures: dco_decode_list_exposed_simulated_device_feature_summary(
+        arr[3],
       ),
     );
   }
@@ -3457,7 +3460,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return ExposedSimulatedDeviceFeatureSummary(
       description: dco_decode_String(arr[0]),
-      outputType: dco_decode_String(arr[1]),
+      ioType: dco_decode_String(arr[1]),
       index: dco_decode_u_32(arr[2]),
     );
   }
@@ -4298,10 +4301,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_displayName = sse_decode_String(deserializer);
     var var_outputFeatures =
         sse_decode_list_exposed_simulated_device_feature_summary(deserializer);
+    var var_inputFeatures =
+        sse_decode_list_exposed_simulated_device_feature_summary(deserializer);
     return ExposedSimulatedDeviceArchetype(
       identifier: var_identifier,
       displayName: var_displayName,
       outputFeatures: var_outputFeatures,
+      inputFeatures: var_inputFeatures,
     );
   }
 
@@ -4328,11 +4334,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_description = sse_decode_String(deserializer);
-    var var_outputType = sse_decode_String(deserializer);
+    var var_ioType = sse_decode_String(deserializer);
     var var_index = sse_decode_u_32(deserializer);
     return ExposedSimulatedDeviceFeatureSummary(
       description: var_description,
-      outputType: var_outputType,
+      ioType: var_ioType,
       index: var_index,
     );
   }
@@ -5287,6 +5293,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       self.outputFeatures,
       serializer,
     );
+    sse_encode_list_exposed_simulated_device_feature_summary(
+      self.inputFeatures,
+      serializer,
+    );
   }
 
   @protected
@@ -5307,7 +5317,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.description, serializer);
-    sse_encode_String(self.outputType, serializer);
+    sse_encode_String(self.ioType, serializer);
     sse_encode_u_32(self.index, serializer);
   }
 

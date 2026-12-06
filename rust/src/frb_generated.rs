@@ -3400,10 +3400,14 @@ impl SseDecode for crate::api::simulated_devices::ExposedSimulatedDeviceArchetyp
     let mut var_outputFeatures = <Vec<
       crate::api::simulated_devices::ExposedSimulatedDeviceFeatureSummary,
     >>::sse_decode(deserializer);
+    let mut var_inputFeatures = <Vec<
+      crate::api::simulated_devices::ExposedSimulatedDeviceFeatureSummary,
+    >>::sse_decode(deserializer);
     return crate::api::simulated_devices::ExposedSimulatedDeviceArchetype {
       identifier: var_identifier,
       display_name: var_displayName,
       output_features: var_outputFeatures,
+      input_features: var_inputFeatures,
     };
   }
 }
@@ -3426,11 +3430,11 @@ impl SseDecode for crate::api::simulated_devices::ExposedSimulatedDeviceFeatureS
   // Codec=Sse (Serialization based), see doc to use other codecs
   fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
     let mut var_description = <String>::sse_decode(deserializer);
-    let mut var_outputType = <String>::sse_decode(deserializer);
+    let mut var_ioType = <String>::sse_decode(deserializer);
     let mut var_index = <u32>::sse_decode(deserializer);
     return crate::api::simulated_devices::ExposedSimulatedDeviceFeatureSummary {
       description: var_description,
-      output_type: var_outputType,
+      io_type: var_ioType,
       index: var_index,
     };
   }
@@ -3794,7 +3798,8 @@ impl SseDecode for u8 {
 
 impl SseDecode for () {
   // Codec=Sse (Serialization based), see doc to use other codecs
-  fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {}
+  fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+  }
 }
 
 impl SseDecode for usize {
@@ -4214,6 +4219,7 @@ impl flutter_rust_bridge::IntoDart
       self.identifier.into_into_dart().into_dart(),
       self.display_name.into_into_dart().into_dart(),
       self.output_features.into_into_dart().into_dart(),
+      self.input_features.into_into_dart().into_dart(),
     ]
     .into_dart()
   }
@@ -4263,7 +4269,7 @@ impl flutter_rust_bridge::IntoDart
   fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
     [
       self.description.into_into_dart().into_dart(),
-      self.output_type.into_into_dart().into_dart(),
+      self.io_type.into_into_dart().into_dart(),
       self.index.into_into_dart().into_dart(),
     ]
     .into_dart()
@@ -4658,6 +4664,10 @@ impl SseEncode for crate::api::simulated_devices::ExposedSimulatedDeviceArchetyp
       self.output_features,
       serializer,
     );
+    <Vec<crate::api::simulated_devices::ExposedSimulatedDeviceFeatureSummary>>::sse_encode(
+      self.input_features,
+      serializer,
+    );
   }
 }
 
@@ -4674,7 +4684,7 @@ impl SseEncode for crate::api::simulated_devices::ExposedSimulatedDeviceFeatureS
   // Codec=Sse (Serialization based), see doc to use other codecs
   fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
     <String>::sse_encode(self.description, serializer);
-    <String>::sse_encode(self.output_type, serializer);
+    <String>::sse_encode(self.io_type, serializer);
     <u32>::sse_encode(self.index, serializer);
   }
 }
@@ -5002,7 +5012,8 @@ impl SseEncode for u8 {
 
 impl SseEncode for () {
   // Codec=Sse (Serialization based), see doc to use other codecs
-  fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {}
+  fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+  }
 }
 
 impl SseEncode for usize {

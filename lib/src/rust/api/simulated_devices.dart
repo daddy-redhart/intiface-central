@@ -32,16 +32,21 @@ class ExposedSimulatedDeviceArchetype {
   final String identifier;
   final String displayName;
   final List<ExposedSimulatedDeviceFeatureSummary> outputFeatures;
+  final List<ExposedSimulatedDeviceFeatureSummary> inputFeatures;
 
   const ExposedSimulatedDeviceArchetype({
     required this.identifier,
     required this.displayName,
     required this.outputFeatures,
+    required this.inputFeatures,
   });
 
   @override
   int get hashCode =>
-      identifier.hashCode ^ displayName.hashCode ^ outputFeatures.hashCode;
+      identifier.hashCode ^
+      displayName.hashCode ^
+      outputFeatures.hashCode ^
+      inputFeatures.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -50,7 +55,8 @@ class ExposedSimulatedDeviceArchetype {
           runtimeType == other.runtimeType &&
           identifier == other.identifier &&
           displayName == other.displayName &&
-          outputFeatures == other.outputFeatures;
+          outputFeatures == other.outputFeatures &&
+          inputFeatures == other.inputFeatures;
 }
 
 class ExposedSimulatedDeviceConfigEntry {
@@ -80,18 +86,17 @@ class ExposedSimulatedDeviceConfigEntry {
 
 class ExposedSimulatedDeviceFeatureSummary {
   final String description;
-  final String outputType;
+  final String ioType;
   final int index;
 
   const ExposedSimulatedDeviceFeatureSummary({
     required this.description,
-    required this.outputType,
+    required this.ioType,
     required this.index,
   });
 
   @override
-  int get hashCode =>
-      description.hashCode ^ outputType.hashCode ^ index.hashCode;
+  int get hashCode => description.hashCode ^ ioType.hashCode ^ index.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -99,6 +104,6 @@ class ExposedSimulatedDeviceFeatureSummary {
       other is ExposedSimulatedDeviceFeatureSummary &&
           runtimeType == other.runtimeType &&
           description == other.description &&
-          outputType == other.outputType &&
+          ioType == other.ioType &&
           index == other.index;
 }

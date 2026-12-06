@@ -29,6 +29,7 @@ pub struct ExposedSimulatedDeviceArchetype {
   pub identifier: String,
   pub display_name: String,
   pub output_features: Vec<ExposedSimulatedDeviceFeatureSummary>,
+  pub input_features: Vec<ExposedSimulatedDeviceFeatureSummary>,
 }
 
 impl From<SimulatedDeviceArchetype> for ExposedSimulatedDeviceArchetype {
@@ -41,6 +42,11 @@ impl From<SimulatedDeviceArchetype> for ExposedSimulatedDeviceArchetype {
         .into_iter()
         .map(ExposedSimulatedDeviceFeatureSummary::from)
         .collect(),
+      input_features: value
+        .input_features
+        .into_iter()
+        .map(ExposedSimulatedDeviceFeatureSummary::from)
+        .collect(),
     }
   }
 }
@@ -48,7 +54,7 @@ impl From<SimulatedDeviceArchetype> for ExposedSimulatedDeviceArchetype {
 #[derive(Debug, Clone)]
 pub struct ExposedSimulatedDeviceFeatureSummary {
   pub description: String,
-  pub output_type: String,
+  pub io_type: String,
   pub index: u32,
 }
 
@@ -56,7 +62,7 @@ impl From<SimulatedDeviceFeatureSummary> for ExposedSimulatedDeviceFeatureSummar
   fn from(value: SimulatedDeviceFeatureSummary) -> Self {
     Self {
       description: value.description,
-      output_type: value.output_type,
+      io_type: value.io_type,
       index: value.index,
     }
   }
