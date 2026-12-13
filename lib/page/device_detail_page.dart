@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -83,12 +84,10 @@ class DeviceDetailPage extends StatelessWidget {
                 final displayName = config.displayName ?? config.name;
 
                 final deviceBloc = BlocProvider.of<DeviceManagerBloc>(context);
-                DeviceCubit? deviceCubit;
-                try {
-                  deviceCubit = deviceBloc.devices.firstWhere(
-                    (d) => d.device!.index == config.index,
-                  );
-                } catch (_) {}
+                DeviceCubit? deviceCubit = deviceBloc.devices.firstWhereOrNull(
+                  (d) => d.device!.index == config.index,
+                );
+
                 final isConnected =
                     deviceCubit != null &&
                     deviceCubit.state is DeviceStateOnline;

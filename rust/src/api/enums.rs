@@ -16,6 +16,7 @@ pub enum _InputType {
   Pressure,
   Depth,
   Position,
+  Acceleration,
 }
 
 #[frb(mirror(OutputType), unignore)]

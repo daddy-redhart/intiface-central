@@ -616,10 +616,11 @@ class DocsWidgetScreenshotGenerator {
           outputFeatures: [
             simulated_api.ExposedSimulatedDeviceFeatureSummary(
               description: 'Vibrate',
-              outputType: 'Vibrate',
+              ioType: 'Vibrate',
               index: 0,
             ),
           ],
+          inputFeatures: [],
         ),
         simulated_api.ExposedSimulatedDeviceArchetype(
           identifier: 'double-vibrator',
@@ -627,15 +628,16 @@ class DocsWidgetScreenshotGenerator {
           outputFeatures: [
             simulated_api.ExposedSimulatedDeviceFeatureSummary(
               description: 'Left vibrator',
-              outputType: 'Vibrate',
+              ioType: 'Vibrate',
               index: 0,
             ),
             simulated_api.ExposedSimulatedDeviceFeatureSummary(
               description: 'Right vibrator',
-              outputType: 'Vibrate',
+              ioType: 'Vibrate',
               index: 1,
             ),
           ],
+          inputFeatures: [],
         ),
       ];
     }
@@ -657,10 +659,11 @@ class DocsWidgetScreenshotGenerator {
         outputFeatures: const [
           simulated_api.ExposedSimulatedDeviceFeatureSummary(
             description: 'Vibrate',
-            outputType: 'Vibrate',
+            ioType: 'Vibrate',
             index: 0,
           ),
         ],
+        inputFeatures: [],
       );
     }).toList();
   }

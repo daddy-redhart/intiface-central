@@ -13,6 +13,7 @@ dependencies:
   bloc: ^9.2.0
   bloc_concurrency: ^0.3.0
   buttplug: ^1.0.1
+  collection: ^1.19.1
   cupertino_icons: ^1.0.8
   device_info_plus: ^13.2.0
   easy_debounce: ^2.0.3
@@ -29,7 +30,7 @@ dependencies:
   freezed_annotation: ^3.1.0
   github: ^9.25.0
   intl: ^0.20.2
-  json_annotation: ^4.9.0
+  json_annotation: ^4.12.0
   loggy: ^2.0.3
   markdown: ^7.3.0
   network_info_plus: ^8.2.1
@@ -89,7 +90,7 @@ flutter_icons:
   image_path: "assets/icons/intiface_central_icon.png"
   min_sdk_android: 21 # android min sdk min:16, default 21
   web:
-    generate: false  
+    generate: false
   windows:
     generate: true
     icon_size: 48 # min:48, max:256, default: 48

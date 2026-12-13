@@ -211,7 +211,7 @@ class _ArchetypeSummary extends StatelessWidget {
     final features = archetype.outputFeatures
         .map(
           (feature) =>
-              '${feature.description}: ${feature.outputType} ${feature.index}',
+              '${feature.description}: ${feature.ioType} ${feature.index}',
         )
         .join(', ');
     return Padding(

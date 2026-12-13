@@ -46,6 +46,17 @@ class EngineRepository {
         logError("Error decoding json for engine message $element: $e");
         return;
       }
+
+      if (jsonElement is List) {
+        try {
+          var buttplugMessage = ButtplugServerMessage.fromJson(jsonElement[0]);
+          if (!_engineMessageStream.isClosed) {
+            _engineMessageStream.add(EngineOutput(null, buttplugMessage));
+          }
+        } catch (_) {}
+        return;
+      }
+
       try {
         var message = EngineMessage.fromJson(jsonElement);
         if (message.deviceOutputObservation != null) {
@@ -62,13 +73,7 @@ class EngineRepository {
         }
         return;
       } catch (_) {}
-      try {
-        var buttplugMessage = ButtplugServerMessage.fromJson(jsonElement[0]);
-        if (!_engineMessageStream.isClosed) {
-          _engineMessageStream.add(EngineOutput(null, buttplugMessage));
-        }
-        return;
-      } catch (_) {}
+
       logError("Error deserializing engine message $element");
     });
   }
