@@ -701,6 +701,7 @@ class _FeatureCard extends StatelessWidget {
           InputType.pressure => 'Pressure',
           InputType.depth => 'Depth',
           InputType.position => 'Position',
+          InputType.acceleration => 'Acceleration',
         };
       }
     }

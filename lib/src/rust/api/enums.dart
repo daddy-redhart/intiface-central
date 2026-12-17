@@ -8,7 +8,15 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 enum InputCommandType { read, subscribe, unsubscribe }
 
-enum InputType { battery, rssi, button, pressure, depth, position }
+enum InputType {
+  battery,
+  rssi,
+  button,
+  pressure,
+  depth,
+  position,
+  acceleration,
+}
 
 enum OutputType {
   vibrate,

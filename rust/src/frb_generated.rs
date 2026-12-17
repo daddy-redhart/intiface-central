@@ -3479,6 +3479,7 @@ impl SseDecode for crate::api::enums::InputType {
       3 => crate::api::enums::InputType::Pressure,
       4 => crate::api::enums::InputType::Depth,
       5 => crate::api::enums::InputType::Position,
+      6 => crate::api::enums::InputType::Acceleration,
       _ => unreachable!("Invalid variant for InputType: {}", inner),
     };
   }
@@ -4337,6 +4338,7 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<crate::api::enums::InputType> 
       crate::api::enums::InputType::Pressure => 3.into_dart(),
       crate::api::enums::InputType::Depth => 4.into_dart(),
       crate::api::enums::InputType::Position => 5.into_dart(),
+      crate::api::enums::InputType::Acceleration => 6.into_dart(),
       _ => unreachable!(),
     }
   }
@@ -4731,6 +4733,7 @@ impl SseEncode for crate::api::enums::InputType {
         crate::api::enums::InputType::Pressure => 3,
         crate::api::enums::InputType::Depth => 4,
         crate::api::enums::InputType::Position => 5,
+        crate::api::enums::InputType::Acceleration => 6,
         _ => {
           unimplemented!("");
         }
