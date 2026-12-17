@@ -12,7 +12,9 @@ dependencies:
     sdk: flutter
   bloc: ^9.2.0
   bloc_concurrency: ^0.3.0
-  buttplug: ^1.0.1
+  #buttplug: ^1.0.1
+  buttplug:
+    path: ../buttplug_dart
   collection: ^1.19.1
   cupertino_icons: ^1.0.8
   device_info_plus: ^13.2.0
@@ -84,10 +86,10 @@ flutter:
     - pubspec.yaml
 
 flutter_icons:
-  android: "launcher_icon"
+  android: 'launcher_icon'
   ios: true
   remove_alpha_ios: true
-  image_path: "assets/icons/intiface_central_icon.png"
+  image_path: 'assets/icons/intiface_central_icon.png'
   min_sdk_android: 21 # android min sdk min:16, default 21
   web:
     generate: false

@@ -148,10 +148,9 @@ packages:
   buttplug:
     dependency: "direct main"
     description:
-      name: buttplug
-      sha256: c5972549327a9edd6a5cbd7e98d7e5d9d38fd6aa1017ba58c2e41c2b5e6ab6d5
-      url: "https://pub.dev"
-    source: hosted
+      path: "../buttplug_dart"
+      relative: true
+    source: path
     version: "1.0.1"
   characters:
     dependency: transitive
